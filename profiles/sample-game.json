@@ -1,0 +1,10 @@
+{
+  "id": "sample-game",
+  "name": "Sample Windows game",
+  "executablePath": "C:\\Games\\Sample\\Sample.exe",
+  "graphicsBackend": "DXVK",
+  "windowsVersion": "Windows 10",
+  "storage": "internal",
+  "arguments": [],
+  "environment": {}
+}
