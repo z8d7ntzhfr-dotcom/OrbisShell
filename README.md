@@ -53,7 +53,9 @@ the HTTP connection or inject `window.orbisDesk` in the host webview.
 
 After a successful push or pull request build, open the run under **Actions**,
 then download the `orbishell-dist` artifact. It contains the complete `dist/`
-folder ready to host or package with OrbisDesk.
+folder ready to host or use as web content in OrbisDesk. It is not a PS4
+`.pkg`; see [PS4 `.pkg` packaging](docs/PS4-PKG.md) for the current limits and
+local integration guidance.
 
 ## GitHub Pages deployment
 
