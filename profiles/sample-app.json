@@ -1,0 +1,10 @@
+{
+  "id": "sample-app",
+  "name": "Sample Windows app",
+  "executablePath": "C:\\Apps\\Sample\\SampleApp.exe",
+  "graphicsBackend": "DXVK",
+  "windowsVersion": "Windows 11",
+  "storage": "usb",
+  "arguments": [],
+  "environment": {}
+}

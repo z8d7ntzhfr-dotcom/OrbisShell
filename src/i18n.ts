@@ -44,6 +44,9 @@ export interface Translation {
   app: string;
   readyToPlay: string;
   controlsHint: string;
+  mockMode: string;
+  nativeMode: string;
+  mockLaunchPreview: string;
 }
 
 export const translations: Record<Language, Translation> = {
@@ -91,6 +94,9 @@ export const translations: Record<Language, Translation> = {
     app: "App",
     readyToPlay: "Ready when you are",
     controlsHint: "Navigate with arrows · Enter to select · Q for quick settings",
+    mockMode: "Mock mode",
+    nativeMode: "OrbisDesk connected",
+    mockLaunchPreview: "Preview launch completed in mock mode.",
   },
   ar: {
     home: "الرئيسية",
@@ -136,6 +142,9 @@ export const translations: Record<Language, Translation> = {
     app: "تطبيق",
     readyToPlay: "جاهز عندما تكون مستعداً",
     controlsHint: "تنقّل بالأسهم · Enter للاختيار · Q للإعدادات السريعة",
+    mockMode: "وضع المعاينة",
+    nativeMode: "متصل بـ OrbisDesk",
+    mockLaunchPreview: "تمت معاينة طلب التشغيل في وضع المحاكاة.",
   },
 };
 
