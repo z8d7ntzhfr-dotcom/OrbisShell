@@ -119,9 +119,12 @@ export class OrbisDeskBridge {
   }
 
   async stop(id?: string): Promise<LaunchResult> {
-    if (typeof window !== "undefined" && window.orbisDesk?.stop) {
-      await window.orbisDesk.stop(id);
-      return { status: "stopped" };
+    if (typeof window !== "undefined" && window.orbisDesk) {
+      if (window.orbisDesk.stop) {
+        await window.orbisDesk.stop(id);
+        return { status: "stopped" };
+      }
+      if (!this.baseUrl) return this.unavailable();
     }
 
     if (this.baseUrl) {
@@ -153,6 +156,14 @@ export class OrbisDeskBridge {
     return [];
   }
 
+  async listGames(): Promise<LaunchRequest[]> {
+    return (await this.listTitles()).filter((title) => title.type === "game");
+  }
+
+  async listApps(): Promise<LaunchRequest[]> {
+    return (await this.listTitles()).filter((title) => title.type === "app");
+  }
+
   private unavailable(): LaunchResult {
     return {
       status: "unavailable",
@@ -169,12 +180,28 @@ export function launchTitle(request: LaunchRequest): Promise<LaunchResult> {
   return orbisDeskBridge.launch(request);
 }
 
+export function launchGame(request: LaunchRequest): Promise<LaunchResult> {
+  return orbisDeskBridge.launch({ ...request, type: "game" });
+}
+
+export function launchApp(request: LaunchRequest): Promise<LaunchResult> {
+  return orbisDeskBridge.launch({ ...request, type: "app" });
+}
+
 export function stopTitle(id?: string): Promise<LaunchResult> {
   return orbisDeskBridge.stop(id);
 }
 
 export function listTitles(): Promise<LaunchRequest[]> {
   return orbisDeskBridge.listTitles();
+}
+
+export function listGames(): Promise<LaunchRequest[]> {
+  return orbisDeskBridge.listGames();
+}
+
+export function listApps(): Promise<LaunchRequest[]> {
+  return orbisDeskBridge.listApps();
 }
 
 export function checkOrbisDeskConnection(): Promise<BridgeStatus> {
