@@ -65,6 +65,7 @@ export default function App() {
       const result = await launchTitle({
         id: title.id,
         name: title.name,
+        type: title.type,
         profile: title.profile,
         storage: title.storage,
       });

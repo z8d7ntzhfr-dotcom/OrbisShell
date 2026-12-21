@@ -1,6 +1,7 @@
 {
   "id": "sample-game",
   "name": "Sample Windows game",
+  "type": "game",
   "executablePath": "C:\\Games\\Sample\\Sample.exe",
   "graphicsBackend": "DXVK",
   "windowsVersion": "Windows 10",

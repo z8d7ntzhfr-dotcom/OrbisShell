@@ -26,7 +26,9 @@ the same clean install and build on every push and pull request.
 
 The launch contract is defined in `src/lib/launch.ts`. It accepts a profile
 containing the Windows executable path, graphics backend (DXVK, WineD3D, or
-OpenGL), Windows version, and storage location.
+OpenGL), Windows version, and storage location. Launch requests identify their
+target as a `game` or `app`; `launchGame`, `launchApp`, `listGames`, and
+`listApps` are available alongside the generic bridge methods.
 
 ## Connecting to OrbisDesk
 
