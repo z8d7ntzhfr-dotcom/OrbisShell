@@ -4,7 +4,7 @@ import LibraryView from "./views/LibraryView";
 import QuickOverlay from "./components/QuickOverlay";
 import { getDirection, translations, type Language } from "./i18n";
 import { buttonGlyphs, useDeckNavigation, type ControllerLayout, type NavigationAction } from "./lib/nav";
-import { launchTitle } from "./lib/launch";
+import { checkOrbisDeskConnection, launchTitle, type BridgeStatus } from "./lib/launch";
 import { titles, type DeckTitle } from "./data";
 
 type View = "home" | "library";
@@ -17,6 +17,10 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [online, setOnline] = useState(true);
   const [bluetooth, setBluetooth] = useState(true);
+  const [bridgeStatus, setBridgeStatus] = useState<BridgeStatus>({
+    mode: "mock",
+    connected: false,
+  });
   const text = useMemo(() => translations[language], [language]);
   const glyphs = buttonGlyphs(layout);
 
@@ -25,6 +29,24 @@ export default function App() {
     document.documentElement.dir = getDirection(language);
     document.documentElement.dataset.controllerLayout = layout;
   }, [language, layout]);
+
+  useEffect(() => {
+    let active = true;
+    const refreshBridgeStatus = async () => {
+      try {
+        const status = await checkOrbisDeskConnection();
+        if (active) setBridgeStatus(status);
+      } catch {
+        if (active) setBridgeStatus({ mode: "mock", connected: false });
+      }
+    };
+    refreshBridgeStatus();
+    const interval = window.setInterval(refreshBridgeStatus, 10_000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -46,7 +68,11 @@ export default function App() {
         profile: title.profile,
         storage: title.storage,
       });
-      setToast(result.status === "launched" ? text.bridgeReady : text.bridgeUnavailable);
+      if (result.status === "launched") {
+        setToast(bridgeStatus.mode === "mock" ? text.mockLaunchPreview : text.bridgeReady);
+      } else {
+        setToast(text.bridgeUnavailable);
+      }
     } catch (error) {
       console.error("Unable to launch title through OrbisDesk bridge.", error);
       setToast(text.launchFailed);
@@ -99,6 +125,17 @@ export default function App() {
             <strong>{view === "home" ? text.home : text.library}</strong>
           </div>
           <div className="topbar-actions">
+            <div
+              className={`bridge-status${bridgeStatus.connected ? " is-connected" : ""}`}
+              title={bridgeStatus.mode === "native" ? text.nativeMode : text.mockMode}
+            >
+              <span className="bridge-status-dot" />
+              {bridgeStatus.connected
+                ? text.nativeMode
+                : bridgeStatus.mode === "native"
+                  ? text.offline
+                  : text.mockMode}
+            </div>
             <div className="system-status">
               <span className={`system-status-dot${online ? "" : " is-offline"}`} />
               {online ? text.online : text.offline}

@@ -26,9 +26,32 @@ the same clean install and build on every push and pull request.
 
 The launch contract is defined in `src/lib/launch.ts`. It accepts a profile
 containing the Windows executable path, graphics backend (DXVK, WineD3D, or
-OpenGL), and Windows version. A host application can expose the asynchronous
-`window.orbisDesk.launch(request)` bridge; until then, launch requests report
-that the bridge is unavailable instead of pretending to start a title.
+OpenGL), Windows version, and storage location.
+
+## Connecting to OrbisDesk
+
+By default, OrbisShell shows **Mock mode** and only previews launch requests in
+the browser. For an HTTP bridge, set `VITE_ORBISDESK_URL` to the OrbisDesk bridge
+base URL before building:
+
+```sh
+VITE_ORBISDESK_URL=http://127.0.0.1:8080 npm run build
+```
+
+The HTTP bridge is expected to expose `GET /api/status`, `GET /api/titles`,
+`POST /api/launch`, and `POST /api/stop`. A native host or OrbisDesk webview can
+instead expose `window.orbisDesk` with `launch`, `stop`, `listTitles`, and
+`checkConnection` methods. JSON examples are available in `profiles/`.
+
+To connect a built shell, copy or host the contents of `dist/` from OrbisDesk
+and point it to the OrbisShell entry page. Configure `VITE_ORBISDESK_URL` for
+the HTTP connection or inject `window.orbisDesk` in the host webview.
+
+## GitHub Actions artifacts
+
+After a successful push or pull request build, open the run under **Actions**,
+then download the `orbishell-dist` artifact. It contains the complete `dist/`
+folder ready to host or package with OrbisDesk.
 
 ## License
 
