@@ -55,6 +55,14 @@ After a successful push or pull request build, open the run under **Actions**,
 then download the `orbishell-dist` artifact. It contains the complete `dist/`
 folder ready to host or package with OrbisDesk.
 
+## GitHub Pages deployment
+
+To enable deployment, open **Settings → Pages** and set **Source** to
+**GitHub Actions**. Every push to `main` (including merges) builds the project
+and deploys it to [https://z8d7ntzhfr-dotcom.github.io/OrbisShell/](https://z8d7ntzhfr-dotcom.github.io/OrbisShell/).
+The Vite build uses relative asset paths so it also works under the repository
+path on GitHub Pages.
+
 ## License
 
 OrbisShell is licensed under the GNU General Public License, version 3 or (at
